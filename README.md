@@ -268,6 +268,30 @@ killshot/
 
 *Only for implant generation. All offensive tools work independently via `killshot tool`.
 
+## Offline Kali bundle
+
+For an amd64 Kali machine that already has Python 3.13 and Go 1.24 or newer,
+`build-offline-bundle.sh` creates a self-contained archive with Killshot, a
+Python 3.13 Donut wheel, Garble, vendored Go modules, MinGW-w64, and NASM.
+Build it on an online Kali host:
+
+```bash
+./build-offline-bundle.sh ./dist
+```
+
+Transfer `dist/killshot-offline-amd64.tar.gz` and its `.sha256` file to the
+offline Kali machine, then run:
+
+```bash
+sha256sum -c killshot-offline-amd64.tar.gz.sha256
+tar -xzf killshot-offline-amd64.tar.gz
+cd killshot-offline-amd64
+sudo ./install.sh
+```
+
+The offline installer uses only files inside the archive and invokes APT with
+`--no-download`.
+
 ## Tested On
 
 - **Windows 11 24H2 (Build 26200)** — Defender real-time ON, cloud protection ON, TamperProtection ON, RunAsPPL=2, zero exclusions
