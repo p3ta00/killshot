@@ -78,25 +78,30 @@ download() {
         return 0
     fi
     info "Downloading $desc..."
-    if curl -sL --fail -o "$dest" "$url" 2>/dev/null; then
+    local partial
+    partial="$(mktemp "${dest}.partial.XXXXXXXX")" || return 1
+    if curl -sL --fail --retry 3 --connect-timeout 15 \
+        --proto '=https' --proto-redir '=https' -o "$partial" "$url" 2>/dev/null; then
         # Verify it's not HTML (failed download) and not empty
-        if [ ! -s "$dest" ]; then
+        if [ ! -s "$partial" ]; then
             fail "$desc (empty file)"
-            rm -f "$dest"
+            rm -f -- "$partial"
             return 1
         fi
         # Check for HTML error pages (but allow legitimate text files like .ps1)
         if echo "$dest" | grep -qvE '\.(ps1|txt|cs|py|sh)$'; then
-            if file "$dest" | grep -qE "HTML|ASCII text"; then
+            if file "$partial" | grep -qE "HTML|ASCII text"; then
                 fail "$desc (got HTML/text, bad URL)"
-                rm -f "$dest"
+                rm -f -- "$partial"
                 return 1
             fi
         fi
+        mv -f -- "$partial" "$dest"
         local size=$(du -h "$dest" | cut -f1)
         ok "$desc ($size)"
         return 0
     else
+        rm -f -- "$partial"
         fail "$desc (download failed)"
         return 1
     fi
@@ -110,7 +115,8 @@ download_zip() {
     fi
     info "Downloading $desc..."
     local zip="$TEMP_DIR/$(basename "$url")"
-    if curl -sL --fail -o "$zip" "$url" 2>/dev/null; then
+    if curl -sL --fail --retry 3 --connect-timeout 15 \
+        --proto '=https' --proto-redir '=https' -o "$zip" "$url" 2>/dev/null; then
         if [ -n "$inner" ]; then
             unzip -jo "$zip" "$inner" -d "$(dirname "$dest")" > /dev/null 2>&1
             # Rename if needed
@@ -139,7 +145,9 @@ download_zip() {
 
 get_latest_release() {
     local repo="$1"
-    curl -sL "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null | \
+    curl -sL --fail --retry 3 --connect-timeout 15 \
+        --proto '=https' --proto-redir '=https' \
+        "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null | \
         grep '"tag_name"' | head -1 | sed 's/.*: "\(.*\)".*/\1/'
 }
 
@@ -162,7 +170,7 @@ while [[ $# -gt 0 ]]; do
             echo ""
             echo "  USAGE"
             echo "    ./install.sh                Full install (tools + Go + Donut + garble)"
-            echo "    ./install.sh --update       Re-download tools & update compilers to latest"
+            echo "    ./install.sh --update       Re-download tools (requires updated pinned checksums)"
             echo "    ./install.sh --tools-only   Only download tool binaries (skip compilers)"
             echo "    ./install.sh --check        Verify all tools & compilers are present"
             echo ""
@@ -296,7 +304,7 @@ if [ "$CHECK_ONLY" = "1" ]; then
 
     echo ""
     echo "  Potato exploits:"
-    for f in GodPotato.exe PrintSpoofer.exe JuicyPotatoNG.exe SweetPotato.exe BadPotato.exe EfsPotato.exe; do
+    for f in GodPotato.exe SigmaPotato.exe PrintNotifyPotato.exe PrintSpoofer.exe JuicyPotatoNG.exe SweetPotato.exe BadPotato.exe EfsPotato.exe; do
         found=0
         for d in "$POTATOES_DIR" "/opt/my-resources/tools/potatoes"; do
             [ -f "$d/$f" ] && { ok "$f ($d)"; found=1; break; }
@@ -358,6 +366,16 @@ download \
 TOTAL=$((TOTAL+1))
 
 download \
+    "https://github.com/tylerdotrar/SigmaPotato/releases/download/v1.2.6/SigmaPotato.exe" \
+    "$POTATOES_DIR/SigmaPotato.exe" "SigmaPotato 1.2.6" && SUCCESS=$((SUCCESS+1))
+TOTAL=$((TOTAL+1))
+
+download \
+    "https://github.com/BeichenDream/PrintNotifyPotato/releases/latest/download/PrintNotifyPotato-NET46.exe" \
+    "$POTATOES_DIR/PrintNotifyPotato.exe" "PrintNotifyPotato" && SUCCESS=$((SUCCESS+1))
+TOTAL=$((TOTAL+1))
+
+download \
     "https://github.com/itm4n/PrintSpoofer/releases/latest/download/PrintSpoofer64.exe" \
     "$POTATOES_DIR/PrintSpoofer.exe" "PrintSpoofer" && SUCCESS=$((SUCCESS+1))
 TOTAL=$((TOTAL+1))
@@ -405,7 +423,8 @@ else
     # Try compiling from source with mono
     if [ -z "$EFSPOTATO_FOUND" ] && command -v mcs &>/dev/null; then
         info "Compiling EfsPotato from source..."
-        if curl -sL --fail -o "$TEMP_DIR/EfsPotato.cs" \
+        if curl -sL --fail --retry 3 --connect-timeout 15 \
+            --proto '=https' --proto-redir '=https' -o "$TEMP_DIR/EfsPotato.cs" \
             "https://raw.githubusercontent.com/zcgonvh/EfsPotato/master/EfsPotato.cs" 2>/dev/null; then
             if mcs -out:"$POTATOES_DIR/EfsPotato.exe" "$TEMP_DIR/EfsPotato.cs" 2>/dev/null; then
                 ok "EfsPotato (compiled from source)"
@@ -435,10 +454,28 @@ else
 fi
 TOTAL=$((TOTAL+1))
 
-# SweetPotato — multi-technique (EfsPotato + PrintSpoofer combination)
-download \
-    "https://github.com/Flangvik/SharpCollection/raw/master/NetFramework_4.7_Any/SweetPotato.exe" \
-    "$POTATOES_DIR/SweetPotato.exe" "SweetPotato" && SUCCESS=$((SUCCESS+1))
+# SweetPotato — prefer Killshot's child-synchronized build for result capture
+if [ -f "$SCRIPT_DIR/tools/potatoes/SweetPotato.exe" ]; then
+    mkdir -p "$POTATOES_DIR"
+    cp "$SCRIPT_DIR/tools/potatoes/SweetPotato.exe" "$POTATOES_DIR/SweetPotato.exe" \
+        && ok "SweetPotato (Killshot synchronized build)" && SUCCESS=$((SUCCESS+1))
+elif [ -f "$POTATOES_DIR/SweetPotato.exe" ] && [ "$UPDATE" != "1" ]; then
+    ok "SweetPotato (cached)"
+    SUCCESS=$((SUCCESS+1))
+elif [ -f "$SCRIPT_DIR/patches/SweetPotato/build.py" ] && command -v dotnet &>/dev/null; then
+    mkdir -p "$POTATOES_DIR"
+    if python3 "$SCRIPT_DIR/patches/SweetPotato/build.py" \
+        && cp "$SCRIPT_DIR/tools/potatoes/SweetPotato.exe" "$POTATOES_DIR/SweetPotato.exe"; then
+        ok "SweetPotato (Killshot synchronized build)"
+        SUCCESS=$((SUCCESS+1))
+    else
+        warn "SweetPotato synchronized build failed"
+    fi
+else
+    download \
+        "https://github.com/Flangvik/SharpCollection/raw/master/NetFramework_4.7_Any/SweetPotato.exe" \
+        "$POTATOES_DIR/SweetPotato.exe" "SweetPotato" && SUCCESS=$((SUCCESS+1))
+fi
 TOTAL=$((TOTAL+1))
 
 echo ""
@@ -557,7 +594,8 @@ if [ -n "$CH_TAG" ]; then
         "$WINDOWS_DIR/chisel.exe" "chisel.exe" "chisel $CH_TAG"
     if [ ! -s "$WINDOWS_DIR/chisel.exe" ]; then
         info "Trying .gz format..."
-        curl -sL --fail \
+        curl -sL --fail --retry 3 --connect-timeout 15 \
+            --proto '=https' --proto-redir '=https' \
             "https://github.com/jpillora/chisel/releases/download/${CH_TAG}/chisel_${CH_VER}_windows_amd64.gz" \
             -o "$TEMP_DIR/chisel.gz" 2>/dev/null
         if [ -s "$TEMP_DIR/chisel.gz" ]; then
@@ -596,11 +634,11 @@ info "Resolving latest LaZagne..."
 LZ_TAG=$(get_latest_release "AlessandroZ/LaZagne")
 if [ -n "$LZ_TAG" ]; then
     download \
-        "https://github.com/AlessandroZ/LaZagne/releases/download/${LZ_TAG}/lazagne.exe" \
+        "https://github.com/AlessandroZ/LaZagne/releases/download/${LZ_TAG}/LaZagne.exe" \
         "$WINDOWS_DIR/lazagne.exe" "lazagne $LZ_TAG" && SUCCESS=$((SUCCESS+1))
 else
     download \
-        "https://github.com/AlessandroZ/LaZagne/releases/latest/download/lazagne.exe" \
+        "https://github.com/AlessandroZ/LaZagne/releases/latest/download/LaZagne.exe" \
         "$WINDOWS_DIR/lazagne.exe" "lazagne (latest)" && SUCCESS=$((SUCCESS+1))
 fi
 TOTAL=$((TOTAL+1))
@@ -626,6 +664,41 @@ TOTAL=$((TOTAL+1))
 
 echo ""
 info "Tools: $SUCCESS/$TOTAL downloaded successfully"
+
+TOOL_CHECKSUMS="$SCRIPT_DIR/modules/tool_checksums.sha256"
+if [ ! -f "$TOOL_CHECKSUMS" ]; then
+    fail "Pinned tool checksum manifest is missing: $TOOL_CHECKSUMS"
+    exit 1
+fi
+while read -r expected relative _; do
+    [ -z "$expected" ] && continue
+    artifact="$TOOLS_DIR/$relative"
+    [ -f "$artifact" ] || continue
+    actual=$(sha256sum "$artifact" | cut -d' ' -f1)
+    synchronized="$SCRIPT_DIR/tools/$relative"
+    if [ "$actual" != "$expected" ] && [ -f "$synchronized" ]; then
+        synchronized_hash=$(sha256sum "$synchronized" | cut -d' ' -f1)
+        if [ "$synchronized_hash" = "$expected" ]; then
+            cp "$synchronized" "$artifact"
+            actual="$expected"
+            ok "Synchronized validated artifact: $relative"
+        fi
+    fi
+    if [ "$actual" != "$expected" ]; then
+        fail "Checksum mismatch: $relative"
+        exit 1
+    fi
+done < "$TOOL_CHECKSUMS"
+ok "Installed tool bytes match the pinned checksum manifest"
+
+# Record the exact installed bytes for later tamper detection and engagement
+# reproducibility. This is a local integrity baseline, not an upstream signature.
+(
+    cd "$TOOLS_DIR" || exit 1
+    find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+    chmod 600 SHA256SUMS
+)
+ok "Tool integrity manifest written to $TOOLS_DIR/SHA256SUMS"
 
 if [ "$TOOLS_ONLY" = "1" ]; then
     echo ""
@@ -673,7 +746,8 @@ exit(0 if (int(v[0]),int(v[1])) >= (int(m[0]),int(m[1])) else 1)
 resolve_latest_go() {
     # Get latest stable Go version, but cap at what garble supports.
     # Garble v0.15.0 supports up to Go 1.25.x — Go 1.26+ breaks it.
-    local latest=$(curl -sL "https://go.dev/VERSION?m=text" 2>/dev/null | head -1)
+    local latest=$(curl -sL --fail --proto '=https' --proto-redir '=https' \
+        "https://go.dev/VERSION?m=text" 2>/dev/null | head -1)
     latest="${latest#go}"
     if [ -z "$latest" ]; then
         echo "1.25.3"
@@ -684,7 +758,8 @@ resolve_latest_go() {
     # If latest Go is too new for garble, use latest 1.25.x instead
     if python3 -c "exit(0 if tuple(map(int,'$major_minor'.split('.'))) > (1,25) else 1)" 2>/dev/null; then
         # Fetch latest 1.25.x patch version
-        local go125=$(curl -sL "https://go.dev/dl/?mode=json" 2>/dev/null | \
+        local go125=$(curl -sL --fail --proto '=https' --proto-redir '=https' \
+            "https://go.dev/dl/?mode=json" 2>/dev/null | \
             python3 -c "import json,sys; vs=[r['version'] for r in json.load(sys.stdin) if r['version'].startswith('go1.25')]; print(vs[0].lstrip('go') if vs else '1.25.3')" 2>/dev/null)
         echo "${go125:-1.25.3}"
     else
@@ -736,8 +811,14 @@ if [ "$NEED_GO_INSTALL" = "1" ]; then
         *)       GO_ARCH="amd64";;
     esac
 
-    curl -sL "https://go.dev/dl/go${GO_WANT_VERSION}.linux-${GO_ARCH}.tar.gz" -o "$TEMP_DIR/go.tar.gz"
-    if [ -f "$TEMP_DIR/go.tar.gz" ]; then
+    GO_ARCHIVE="go${GO_WANT_VERSION}.linux-${GO_ARCH}.tar.gz"
+    GO_SHA256=$(curl -sL --fail --proto '=https' --proto-redir '=https' \
+        "https://go.dev/dl/?mode=json&include=all" 2>/dev/null | \
+        python3 -c "import json,sys; name='$GO_ARCHIVE'; print(next((f['sha256'] for r in json.load(sys.stdin) for f in r.get('files',[]) if f.get('filename') == name), ''))" 2>/dev/null)
+    curl -sL --fail --retry 3 --connect-timeout 15 \
+        --proto '=https' --proto-redir '=https' \
+        "https://go.dev/dl/$GO_ARCHIVE" -o "$TEMP_DIR/go.tar.gz"
+    if [ -n "$GO_SHA256" ] && printf '%s  %s\n' "$GO_SHA256" "$TEMP_DIR/go.tar.gz" | sha256sum -c - >/dev/null 2>&1; then
         rm -rf "$GO_DIR"
         mkdir -p "$GO_DIR"
         tar -xzf "$TEMP_DIR/go.tar.gz" -C "$GO_DIR" --strip-components=1
@@ -745,7 +826,8 @@ if [ "$NEED_GO_INSTALL" = "1" ]; then
         GO_BIN="$GO_DIR/bin/go"
         ok "Go $GO_WANT_VERSION installed to $GO_DIR"
     else
-        fail "Go download failed"
+        rm -f -- "$TEMP_DIR/go.tar.gz"
+        fail "Go download failed or checksum verification failed"
     fi
 fi
 
@@ -884,9 +966,10 @@ else
     MSI_TMP=$(mktemp -d)
     (
         cd "$MSI_TMP"
-        curl -sL -O "http://ftp.debian.org/debian/pool/main/g/gcab/libgcab-1.0-0_1.6-1+b3_amd64.deb" \
-            -O "http://ftp.debian.org/debian/pool/main/m/msitools/libmsi-1.0-0_0.106+repack-1_amd64.deb" \
-            -O "http://ftp.debian.org/debian/pool/main/m/msitools/msitools_0.106+repack-1_amd64.deb" 2>/dev/null
+        curl -sL --fail --proto '=https' --proto-redir '=https' \
+            -O "https://ftp.debian.org/debian/pool/main/g/gcab/libgcab-1.0-0_1.6-1+b3_amd64.deb" \
+            -O "https://ftp.debian.org/debian/pool/main/m/msitools/libmsi-1.0-0_0.106+repack-1_amd64.deb" \
+            -O "https://ftp.debian.org/debian/pool/main/m/msitools/msitools_0.106+repack-1_amd64.deb" 2>/dev/null
         dpkg -i libgcab-1.0-0_*.deb libmsi-1.0-0_*.deb msitools_*.deb 2>/dev/null
     )
     rm -rf "$MSI_TMP"
@@ -929,7 +1012,14 @@ fi
 # Make scripts executable
 chmod +x "$SCRIPT_DIR"/*.sh "$SCRIPT_DIR"/*.py 2>/dev/null
 
-# Create killshot symlink in PATH
+# Create a per-user launcher first. This is the path audited by
+# killshot doctor and works even when a shell omits /usr/local/bin.
+mkdir -p "$HOME/.local/bin"
+ln -sf "$SCRIPT_DIR/killshot.sh" "$HOME/.local/bin/killshot"
+chmod +x "$HOME/.local/bin/killshot"
+ok "killshot command available at $HOME/.local/bin/killshot"
+
+# Also create a system launcher for shells whose PATH does not include ~/.local/bin.
 if [ ! -L "/usr/local/bin/killshot" ] || [ "$UPDATE" = "1" ]; then
     if [ -w "/usr/local/bin" ]; then
         ln -sf "$SCRIPT_DIR/killshot.sh" /usr/local/bin/killshot

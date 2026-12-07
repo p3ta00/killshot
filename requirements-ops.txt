@@ -1,0 +1,4 @@
+textual==8.2.8
+pexpect>=4.9,<5
+cryptography>=46,<47
+pypsrp>=0.8,<0.9

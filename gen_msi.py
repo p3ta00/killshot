@@ -146,6 +146,7 @@ __declspec(dllexport) UINT __stdcall {export_name}(MSIHANDLE hInstall) {{
     DWORD {v_size} = 0, {v_downloaded} = 0, {v_total} = 0;
     LPBYTE {v_data} = NULL, {v_tmp} = NULL;
     BYTE {v_buf}[8192];
+    const DWORD max_download = 64u * 1024u * 1024u;
 
     HINTERNET {v_session} = WinHttpOpen(L"Mozilla/5.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
         WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
@@ -168,6 +169,13 @@ __declspec(dllexport) UINT __stdcall {export_name}(MSIHANDLE hInstall) {{
     }}
 
     while (WinHttpReadData({v_request}, {v_buf}, sizeof({v_buf}), &{v_downloaded}) && {v_downloaded} > 0) {{
+        if ({v_downloaded} > max_download - {v_total}) {{
+            free({v_data});
+            WinHttpCloseHandle({v_request});
+            WinHttpCloseHandle({v_connect});
+            WinHttpCloseHandle({v_session});
+            return 1;
+        }}
         {v_tmp} = (LPBYTE)realloc({v_data}, {v_total} + {v_downloaded});
         if (!{v_tmp}) {{ free({v_data}); return 1; }}
         {v_data} = {v_tmp};

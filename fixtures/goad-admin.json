@@ -1,0 +1,9 @@
+{
+  "target_kind": "goad_multi_domain_ad",
+  "domain_joined": true,
+  "protocols": ["smb", "ldap", "winrm"],
+  "services": ["smb", "ldap", "winrm"],
+  "privilege": "admin",
+  "external_products": [],
+  "safe_categories": ["inventory", "configuration-read"]
+}

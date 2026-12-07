@@ -1,0 +1,855 @@
+{
+  "adcs": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/adcs.py",
+    "route": "native-protocol"
+  },
+  "add-computer": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/add-computer.py",
+    "route": "native-protocol"
+  },
+  "aws-credentials": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/aws-credentials.py",
+    "route": "provider-compatible"
+  },
+  "backup_operator": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [
+      "create_conn_obj",
+      "get_file_single",
+      "hash_login",
+      "ntds",
+      "trigger_winreg"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/backup_operator.py",
+    "route": "mixed"
+  },
+  "badsuccessor": {
+    "generic_hooks": [],
+    "native_operations": [
+      "resolver"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/badsuccessor.py",
+    "route": "native-protocol"
+  },
+  "bitlocker": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/bitlocker.py",
+    "route": "native-protocol"
+  },
+  "certipy-find": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/certipy-find.py",
+    "route": "native-protocol"
+  },
+  "change-password": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/change-password.py",
+    "route": "native-protocol"
+  },
+  "coerce_plus": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/coerce_plus.py",
+    "route": "native-protocol"
+  },
+  "daclread": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/daclread.py",
+    "route": "native-protocol"
+  },
+  "dfscoerce": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/dfscoerce.py",
+    "route": "native-protocol"
+  },
+  "dns-nonsecure": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/dns-nonsecure.py",
+    "route": "native-protocol"
+  },
+  "dpapi_hash": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/dpapi_hash.py",
+    "route": "native-protocol"
+  },
+  "drop-library-ms": {
+    "generic_hooks": [],
+    "native_operations": [
+      "shares"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/drop-library-ms.py",
+    "route": "native-protocol"
+  },
+  "drop-sc": {
+    "generic_hooks": [],
+    "native_operations": [
+      "shares"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/drop-sc.py",
+    "route": "native-protocol"
+  },
+  "dump-computers": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/dump-computers.py",
+    "route": "native-protocol"
+  },
+  "efsr_spray": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/efsr_spray.py",
+    "route": "native-protocol"
+  },
+  "empire_exec": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/empire_exec.py",
+    "route": "provider-compatible"
+  },
+  "enable_cmdshell": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enable_cmdshell.py",
+    "route": "native-protocol"
+  },
+  "entra-id": {
+    "generic_hooks": [],
+    "native_operations": [
+      "resolver",
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/entra-id.py",
+    "route": "native-protocol"
+  },
+  "enum_av": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enum_av.py",
+    "route": "native-protocol"
+  },
+  "enum_ca": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enum_ca.py",
+    "route": "native-protocol"
+  },
+  "enum_dns": {
+    "generic_hooks": [],
+    "native_operations": [
+      "wmi_query"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enum_dns.py",
+    "route": "native-protocol"
+  },
+  "enum_impersonate": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enum_impersonate.py",
+    "route": "native-protocol"
+  },
+  "enum_interfaces": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enum_interfaces.py",
+    "route": "native-protocol"
+  },
+  "enum_links": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enum_links.py",
+    "route": "native-protocol"
+  },
+  "enum_logins": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enum_logins.py",
+    "route": "native-protocol"
+  },
+  "enum_trusts": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/enum_trusts.py",
+    "route": "native-protocol"
+  },
+  "eventlog_creds": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/eventlog_creds.py",
+    "route": "provider-compatible"
+  },
+  "exec_on_link": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/exec_on_link.py",
+    "route": "native-protocol"
+  },
+  "find-computer": {
+    "generic_hooks": [],
+    "native_operations": [
+      "resolver"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/find-computer.py",
+    "route": "native-protocol"
+  },
+  "firefox": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/firefox.py",
+    "route": "native-protocol"
+  },
+  "get-desc-users": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/get-desc-users.py",
+    "route": "native-protocol"
+  },
+  "get-info-users": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/get-info-users.py",
+    "route": "native-protocol"
+  },
+  "get-network": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/get-network.py",
+    "route": "native-protocol"
+  },
+  "get-unixUserPassword": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/get-unixUserPassword.py",
+    "route": "native-protocol"
+  },
+  "get-userPassword": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/get-userPassword.py",
+    "route": "native-protocol"
+  },
+  "get_netconnections": {
+    "generic_hooks": [],
+    "native_operations": [
+      "wmi_query"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/get_netconnections.py",
+    "route": "native-protocol"
+  },
+  "gpp_autologin": {
+    "generic_hooks": [],
+    "native_operations": [
+      "shares",
+      "spider"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/gpp_autologin.py",
+    "route": "native-protocol"
+  },
+  "gpp_password": {
+    "generic_hooks": [],
+    "native_operations": [
+      "shares",
+      "spider"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/gpp_password.py",
+    "route": "native-protocol"
+  },
+  "gpp_privileges": {
+    "generic_hooks": [],
+    "native_operations": [
+      "spider"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/gpp_privileges.py",
+    "route": "native-protocol"
+  },
+  "group-mem": {
+    "generic_hooks": [],
+    "native_operations": [
+      "sid_to_str"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/group-mem.py",
+    "route": "native-protocol"
+  },
+  "groupmembership": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/groupmembership.py",
+    "route": "native-protocol"
+  },
+  "handlekatz": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/handlekatz.py",
+    "route": "provider-compatible"
+  },
+  "hash_spider": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/hash_spider.py",
+    "route": "native-protocol"
+  },
+  "hyperv-host": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/hyperv-host.py",
+    "route": "native-protocol"
+  },
+  "iis": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/iis.py",
+    "route": "provider-compatible"
+  },
+  "impersonate": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/impersonate.py",
+    "route": "provider-compatible"
+  },
+  "install_elevated": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/install_elevated.py",
+    "route": "native-protocol"
+  },
+  "ioxidresolver": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/ioxidresolver.py",
+    "route": "native-protocol"
+  },
+  "keepass_discover": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/keepass_discover.py",
+    "route": "provider-compatible"
+  },
+  "keepass_trigger": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/keepass_trigger.py",
+    "route": "provider-compatible"
+  },
+  "laps": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/laps.py",
+    "route": "native-protocol"
+  },
+  "ldap-checker": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/ldap-checker.py",
+    "route": "native-protocol"
+  },
+  "link_enable_cmdshell": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/link_enable_cmdshell.py",
+    "route": "native-protocol"
+  },
+  "link_xpcmd": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/link_xpcmd.py",
+    "route": "native-protocol"
+  },
+  "lockscreendoors": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/lockscreendoors.py",
+    "route": "native-protocol"
+  },
+  "lsassy": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/lsassy.py",
+    "route": "native-protocol"
+  },
+  "maq": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/maq.py",
+    "route": "native-protocol"
+  },
+  "masky": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/masky.py",
+    "route": "native-protocol"
+  },
+  "met_inject": {
+    "generic_hooks": [
+      "ps_execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/met_inject.py",
+    "route": "provider-compatible"
+  },
+  "mobaxterm": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/mobaxterm.py",
+    "route": "native-protocol"
+  },
+  "mremoteng": {
+    "generic_hooks": [],
+    "native_operations": [
+      "listPath",
+      "readFile",
+      "remote_list_dir"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/mremoteng.py",
+    "route": "native-protocol"
+  },
+  "ms17-010": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/ms17-010.py",
+    "route": "native-protocol"
+  },
+  "msol": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/msol.py",
+    "route": "provider-compatible"
+  },
+  "mssql_coerce": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/mssql_coerce.py",
+    "route": "native-protocol"
+  },
+  "mssql_priv": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/mssql_priv.py",
+    "route": "native-protocol"
+  },
+  "nanodump": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/nanodump.py",
+    "route": "native-protocol"
+  },
+  "nopac": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/nopac.py",
+    "route": "native-protocol"
+  },
+  "notepad": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/notepad.py",
+    "route": "provider-compatible"
+  },
+  "notepad++": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/notepad++.py",
+    "route": "native-protocol"
+  },
+  "ntds-dump-raw": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/ntds-dump-raw.py",
+    "route": "native-protocol"
+  },
+  "ntdsutil": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/ntdsutil.py",
+    "route": "provider-compatible"
+  },
+  "ntlm_reflection": {
+    "generic_hooks": [],
+    "native_operations": [
+      "trigger_winreg"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/ntlm_reflection.py",
+    "route": "native-protocol"
+  },
+  "ntlmv1": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/ntlmv1.py",
+    "route": "native-protocol"
+  },
+  "obsolete": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/obsolete.py",
+    "route": "native-protocol"
+  },
+  "petitpotam": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/petitpotam.py",
+    "route": "native-protocol"
+  },
+  "pi": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/pi.py",
+    "route": "provider-compatible"
+  },
+  "powershell_history": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/powershell_history.py",
+    "route": "native-protocol"
+  },
+  "pre2k": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/pre2k.py",
+    "route": "native-protocol"
+  },
+  "presence": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/presence.py",
+    "route": "native-protocol"
+  },
+  "printerbug": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/printerbug.py",
+    "route": "native-protocol"
+  },
+  "printnightmare": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/printnightmare.py",
+    "route": "native-protocol"
+  },
+  "procdump": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/procdump.py",
+    "route": "provider-compatible"
+  },
+  "pso": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/pso.py",
+    "route": "native-protocol"
+  },
+  "putty": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/putty.py",
+    "route": "native-protocol"
+  },
+  "raisechild": {
+    "generic_hooks": [],
+    "native_operations": [
+      "search"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/raisechild.py",
+    "route": "native-protocol"
+  },
+  "rdcman": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/rdcman.py",
+    "route": "native-protocol"
+  },
+  "rdp": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/rdp.py",
+    "route": "native-protocol"
+  },
+  "recent_files": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/recent_files.py",
+    "route": "native-protocol"
+  },
+  "recyclebin": {
+    "generic_hooks": [],
+    "native_operations": [
+      "spider"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/recyclebin.py",
+    "route": "native-protocol"
+  },
+  "reg-query": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/reg-query.py",
+    "route": "native-protocol"
+  },
+  "reg-winlogon": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/reg-winlogon.py",
+    "route": "native-protocol"
+  },
+  "remote-uac": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/remote-uac.py",
+    "route": "native-protocol"
+  },
+  "remove-mic": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/remove-mic.py",
+    "route": "native-protocol"
+  },
+  "runasppl": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/runasppl.py",
+    "route": "native-protocol"
+  },
+  "sccm": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/sccm.py",
+    "route": "native-protocol"
+  },
+  "sccm-recon6": {
+    "generic_hooks": [],
+    "native_operations": [
+      "trigger_winreg"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/sccm-recon6.py",
+    "route": "native-protocol"
+  },
+  "schtask_as": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/schtask_as.py",
+    "route": "native-protocol"
+  },
+  "scuffy": {
+    "generic_hooks": [],
+    "native_operations": [
+      "shares"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/scuffy.py",
+    "route": "native-protocol"
+  },
+  "security-questions": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/security-questions.py",
+    "route": "native-protocol"
+  },
+  "shadowcoerce": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/shadowcoerce.py",
+    "route": "native-protocol"
+  },
+  "shadowrdp": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/shadowrdp.py",
+    "route": "native-protocol"
+  },
+  "slinky": {
+    "generic_hooks": [],
+    "native_operations": [
+      "shares"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/slinky.py",
+    "route": "native-protocol"
+  },
+  "smbghost": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/smbghost.py",
+    "route": "native-protocol"
+  },
+  "snipped": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/snipped.py",
+    "route": "native-protocol"
+  },
+  "spider_plus": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/spider_plus.py",
+    "route": "native-protocol"
+  },
+  "spooler": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/spooler.py",
+    "route": "native-protocol"
+  },
+  "subnets": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/subnets.py",
+    "route": "native-protocol"
+  },
+  "teams_localdb": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [
+      "spider"
+    ],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/teams_localdb.py",
+    "route": "mixed"
+  },
+  "test_connection": {
+    "generic_hooks": [
+      "ps_execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/test_connection.py",
+    "route": "provider-compatible"
+  },
+  "timeroast": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/timeroast.py",
+    "route": "native-protocol"
+  },
+  "uac": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/uac.py",
+    "route": "native-protocol"
+  },
+  "user-desc": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/user-desc.py",
+    "route": "native-protocol"
+  },
+  "veeam": {
+    "generic_hooks": [
+      "execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/veeam.py",
+    "route": "provider-compatible"
+  },
+  "vnc": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/vnc.py",
+    "route": "native-protocol"
+  },
+  "wam": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/wam.py",
+    "route": "native-protocol"
+  },
+  "wcc": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/wcc.py",
+    "route": "native-protocol"
+  },
+  "wdigest": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/wdigest.py",
+    "route": "native-protocol"
+  },
+  "web_delivery": {
+    "generic_hooks": [
+      "ps_execute"
+    ],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/web_delivery.py",
+    "route": "provider-compatible"
+  },
+  "webdav": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/webdav.py",
+    "route": "native-protocol"
+  },
+  "whoami": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/whoami.py",
+    "route": "native-protocol"
+  },
+  "wifi": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/wifi.py",
+    "route": "native-protocol"
+  },
+  "winscp": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/winscp.py",
+    "route": "native-protocol"
+  },
+  "zerologon": {
+    "generic_hooks": [],
+    "native_operations": [],
+    "path": "/usr/lib/python3/dist-packages/nxc/modules/zerologon.py",
+    "route": "native-protocol"
+  }
+}

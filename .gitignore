@@ -17,3 +17,5 @@ tools/
 *.swp
 *~
 __pycache__/
+vendor/
+.venv*/

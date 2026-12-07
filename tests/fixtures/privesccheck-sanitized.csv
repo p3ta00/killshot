@@ -1,0 +1,4 @@
+"Severity","Category","DisplayName","Description","Result","CheckId"
+"High","Services","Writable service binary","A low-privileged principal can modify a service executable.","C:\\Program Files\\Example\\service.exe","SVC-DEMO-001"
+"Medium","Credentials","Autologon configuration","Autologon configuration should be reviewed.","Registry configuration present (secret redacted)","CRED-DEMO-001"
+"Info","System","Operating system","Inventory observation.","Windows Server 2022 demo fixture","SYS-DEMO-001"
