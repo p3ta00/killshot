@@ -1,9 +1,0 @@
-{
-  "target_kind": "standalone_windows",
-  "domain_joined": false,
-  "protocols": ["smb", "winrm"],
-  "services": ["smb", "winrm"],
-  "privilege": "low",
-  "external_products": [],
-  "safe_categories": ["inventory", "configuration-read"]
-}

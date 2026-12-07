@@ -147,7 +147,6 @@ def compile_runner(src_path: str, out_exe: str) -> bool:
         "-fno-builtin-memcpy",                     # prevent compiler memcpy call gen
         "-fno-builtin-memset",                     # prevent compiler memset call gen
         "-fno-builtin-memmove",                    # prevent compiler memmove call gen
-        "-fno-tree-loop-distribute-patterns",       # keep CRT-free loops out of libc
         "-Wno-dangling-pointer",                   # statement-expr static arrays are safe
         "-nostdlib",                               # remove CRT startup + api-ms-win-crt-*
         "-Wl,--no-seh",                            # disable SEH table
